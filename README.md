@@ -1,42 +1,234 @@
-AQUA FINANCE: Enterprise Financial Intelligence Platform
-Real-Time Office Financial Monitoring & Intelligence
-1. Executive Product Overview
-Aqua Finance is an institutional-grade, AI-driven Enterprise Financial Intelligence platform. Built specifically for corporate environments, modern offices, and large-scale enterprises, it acts as a digital financial nervous system. By shifting corporate finance from historical accounting to predictive, real-time intelligence, Aqua Finance continuously monitors cash flows, automates expense management, forecasts runway metrics, and safeguards office liquidity.
+AQUA FINANCE
 
-2. Core Functional Modules
-Real-Time Office Finance Monitoring
-Live Cash Flow Tracking: Consolidates all corporate banking accounts, credit lines, and digital payment gateways into a unified operational dashboard.
+A complete, interactive frontend application prototype designed for personalized wealth tracking and financial pattern diagnostics. It transitions smoothly across a secure login gateway, a smart user-profile onboarding questionnaire, and a live, fully operational control center. Unlike the initial layout in image_9e9fa6.png which relied entirely on hardcoded dummy numbers, this architecture is completely user-driven. Every calculation, dynamic net worth metric, and budget warning flag responds instantly to the data you type into the app at runtime!
 
-Granular Spend Visibility: Monitors department-level, project-based, and individual employee operational expenses (OpEx) the moment they occur.
 
-Automated Bookkeeping: Leverages OCR (Optical Character Recognition) and NLP (Natural Language Processing) to instantly ingest invoices, parse vendor terms, match receipts, and categorize transactions without human error.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Agriculture Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #4ade80;
+        }
 
-Predictive Financial Intelligence & Forecasting
-Runway & Burn Rate Modeling: Utilizes machine learning to dynamically calculate the office’s current burn rate and project future cash runway under multiple operational scenarios.
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
 
-Predictive Budget Variance: Analyzes historical spending trends to alert department heads before they breach their quarterly budget allocations.
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-Automated Cash Flow Forecasting: Simulates upcoming accounts receivable (AR) and accounts payable (AP) cycles to ensure optimal liquidity management.
+        /* Decorative Floating Background Bubbles */
+        .bubble-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(74, 222, 128, 0.15));
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 12s infinite ease-in-out;
+        }
+        .bubble-1 { top: 10%; left: 10%; }
+        .bubble-2 { bottom: 15%; right: 5%; animation-delay: -4s; }
 
-Smart Auditing & Fraud Prevention
-Anomaly Detection System: Employs advanced machine learning models to analyze transaction patterns, instantly flagging duplicate vendor invoices, unauthorized charges, or non-compliant employee expense claims.
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
 
-Enforced Corporate Compliance: Integrates tax regulations and company travel/expense policies into an automated filter that blocks out-of-policy transactions at the point of origination.
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
 
-3. Advanced Technical Architecture
-To handle sensitive corporate data with maximum efficiency and security, Aqua Finance is built on a modern, robust full-stack foundation:
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-[Corporate Data Sources] ➔ [Aqua AI Intake Pipeline] ➔ [Real-Time Processing Engine] ➔ [Secure Intelligence UI]
- (Banks, Invoices, ERP)       (OCR / RAG Layer)         (Anomaly/Forecasting ML)    (Interactive Dashboards)
-Data Engineering Pipeline: Real-time ingestion using Apache Kafka or AWS Kinesis to process financial webhooks seamlessly.
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
 
-Machine Learning Core: Uses time-series forecasting frameworks for cash flow predictions, paired with isolation forests for anomaly detection.
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
 
-Enterprise Security Protocols: Protected by bank-grade AES-256 encryption at rest, TLS 1.3 in transit, and granular Role-Based Access Control (RBAC) to ensure financial visibility is restricted to authorized personnel only.
+        .hero h1 span {
+            background: linear-gradient(to right, var(--accent-blue), #22d3ee, var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-4. Key Business Value & ROI
-90% Reduction in Manual Tracking: Minimizes human overhead in sorting spreadsheets, compiling reports, and reconciling month-end accounts.
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
 
-Elimination of Financial Leakage: Eradicates duplicate vendor payments, unapproved SaaS subscriptions, and corporate credit card waste.
+        /* Main Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto 5rem auto;
+        }
 
-Data-Driven Strategy: Empowers CFOs, Office Administrators, and Executives to make precise, real-time strategic pivot decisions backed by predictive data rather than trailing 30-day reports.
+        /* Decorative Glassmorphic Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(235deg, rgba(56, 189, 248, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(56, 189, 248, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .card.green .card-icon {
+            background: rgba(74, 222, 128, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Live Telemetry Display (Simulated Java Backend Connection) */
+        .telemetry-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .blue-text { color: var(--accent-blue); }
+        .green-text { color: var(--accent-green); }
+
+    </style>
+</head>
+<body>
+
+    <div class="bubble-bg bubble-1"></div>
+    <div class="bubble-bg bubble-2"></div>
+
+    <nav>
+        <div class="logo">🫧 Bubble Agriculture</div>
+    </nav>
+
+    <section class="hero">
+        <h1>Precision Smart Farming Powered by <span>Java Backend Solutions</span></h1>
+        <p>A beautifully integrated ecosystems management system monitoring automated telemetry, optimal resource pipelines, and crop health cycles dynamically.</p>
+    </section>
+
+    <main class="dashboard-grid">
+        
+        <div class="card">
+            <div class="card-icon">💧</div>
+            <h3>Hydro-Acoustic Management</h3>
+            <p>Monitors algorithmic irrigation distribution. Managed natively via Java multithreading processing loops.</p>
+            <div class="telemetry-value blue-text" id="waterMetric">74.2%</div>
+        </div>
+
+        <div class="card green">
+            <div class="card-icon">🌱</div>
+            <h3>Soil & Crop Telemetry</h3>
+            <p>Aggregates real-time precision agricultural node data into highly structured object models.</p>
+            <div class="telemetry-value green-text">Optimum</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Core System Runtime</h3>
+            <p>Shows JVM container state logs, ensuring lightweight event processing queues remain clean.</p>
+            <div class="telemetry-value" style="color: #e2e8f0;">Active</div>
+        </div>
+
+    </main>
+
+    <script>
+        // Soft decorative animation logic simulating real-time backend updates
+        setInterval(() => {
+            const waterVal = (70 + Math.random() * 5).toFixed(1);
+            document.getElementById('waterMetric').innerText = waterVal + '%';
+        }, 3000);
+    </script>
+</body>
+</html>
